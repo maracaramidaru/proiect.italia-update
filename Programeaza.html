@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programeaza o vacanta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<body style="background-color: #FAEBD7;" class="index">
+
+    <header class="custom-header">
+        <h1>Programeaza o vacanta</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Acasă</a></li>
+                <li class="dropdown">
+                    <a href="#">Orașe</a>
+                    <ul class="dropdown-content">
+                        <li><a href="roma.html">Roma</a></li>
+                        <li><a href="venetia.html">Veneția</a></li>
+                        <li><a href="florenta.html">Florența</a></li>
+                        <li><a href="milano.html">Milano</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+   
+<hr>
+
+<h2>Validare Formular</h2>
+<form id="form">
+    <input type="email" id="email" placeholder="Introduceti email">
+    <button type="submit">Trimite</button>
+</form>
+    <h2>Planifică-ți vacanța în vara anului 2025</h2>
+
+    <label for="startDate">Selectează data de început:</label>
+    <input type="date" id="startDate" min="2025-06-01" max="2025-08-31">
+    
+    <label for="endDate">Selectează data de sfârșit:</label>
+    <input type="date" id="endDate" min="2025-06-01" max="2025-08-31">
+    
+    <button id="submitDates">Planifică vacanța</button>
+    
+    <p id="vacationPeriod"></p>
+    
+    <h1>Ce iti doresti sa vizitezi?</h1>
+
+    <input type="text" id="itemInput" placeholder="Introduceti un element" />
+    <button onclick="addItem()">Adaugă</button>
+         
+    <h2>Obiectivele adăugate:</h2>
+         
+    <ul id="itemList"></ul>
+
+    <style>
+        .container {
+            margin: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+
+    <div class="container">
+        <h1>Sondaj de opinie - Italia</h1>
+        <p>Vrem să aflăm părerea ta despre Italia! Te rugăm să răspunzi la câteva întrebări.</p>
+
+        <div class="input-group">
+            <label for="city">Care oraș din Italia ți-a plăcut cel mai mult?</label>
+            <select id="city" required>
+                <option value="Roma">Roma</option>
+                <option value="Milano">Milano</option>
+                <option value="Veneția">Veneția</option>
+                <option value="Florenta">Florenta</option>
+                <option value="Napoli">Napoli</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>În ce anotimp ți se pare Italia cea mai frumoasă?</label>
+            <input type="radio" name="season" value="Primăvara"> Primăvara
+            <input type="radio" name="season" value="Vara"> Vara
+            <input type="radio" name="season" value="Toamna"> Toamna
+            <input type="radio" name="season" value="Iarna"> Iarna
+        </div>
+
+        <div class="input-group">
+            <label>Ți-a plăcut experiența în Italia?</label>
+            <input type="radio" name="experience" value="Da"> Da
+            <input type="radio" name="experience" value="Nu"> Nu
+        </div>
+
+        <div class="input-group">
+            <label for="comments">Comentarii suplimentare:</label>
+            <textarea id="comments" rows="4" cols="50" placeholder="Lasă un comentariu..."></textarea>
+        </div>
+
+        <button id="submitBtn">Trimite Sondajul</button>
+
+        <div class="result">
+            <h3>Rezultatele sondajului:</h3>
+            <pre id="result"></pre>
+        </div>
+    </div>
+    <style>
+    .survey-container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 400px;
+    }
+    
+    h1, h2 {
+        text-align: center;
+    }
+    
+    label {
+        font-size: 16px;
+        margin-bottom: 5px;
+        display: block;
+    }
+    
+    input[type="radio"], input[type="checkbox"], select, textarea {
+        margin-bottom: 15px;
+        width: 100%;
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    button {
+        background-color: #f2a9c6;
+        color: white;
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+        border-radius: 4px;
+    }
+    
+    button:hover {
+        background-color: #f2a9c6;
+    }
+    
+    #result {
+        background-color: #e9e9e9;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+    </style>
+
+    <script>
+        function handleFormSubmit() {
+            const city = document.getElementById("city").value;
+            const season = document.querySelector('input[name="season"]:checked') ? document.querySelector('input[name="season"]:checked').value : "Nespecificat";
+            const experience = document.querySelector('input[name="experience"]:checked') ? document.querySelector('input[name="experience"]:checked').value : "Nespecificat";
+            const comments = document.getElementById("comments").value;
+
+            const result = {
+                city,
+                season,
+                experience,
+                comments
+            };
+
+            document.getElementById("result").textContent = JSON.stringify(result, null, 2);
+        }
+
+        document.getElementById("submitBtn").addEventListener("click", handleFormSubmit);
+    </script>
+
+    <footer>
+        <p>Descoperă Italia</p>
+    </footer>
+<script src="script.js"></script>
+
+</body>
+</html>
